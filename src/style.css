@@ -1,0 +1,304 @@
+/* Nokora Khmer Font - Import from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nokora:wght@100;300;400;700;900&display=swap');
+
+/* Noto Sans Khmer Font for Khmer Text - Import from Google Fonts (fallback) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AKbalthom KhmerGothic Font */
+@font-face {
+  font-family: 'AKbalthom KhmerGothic';
+  src: url('./assets/fonts/AKbalthom KhmerGothic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* FZKai-Z03 Regular Font for Chinese Characters */
+@font-face {
+  font-family: 'FZKai-Z03';
+  src: url('./assets/fonts/FZKai-Z03 Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  /* Smooth transitions for all color changes */
+  * {
+    @apply transition-colors duration-200 ease-in-out;
+  }
+
+  html {
+    @apply bg-slate-50 dark:bg-slate-900;
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+    font-family: 'Nokora', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    background-image: url('./assets/images/Donakseuksa.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Mobile app-like optimizations */
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Safe area insets for notched devices */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    /* Better touch scrolling on mobile */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+}
+
+@layer components {
+  /* Khmer font support - Using Nokora */
+  .khmer-text {
+    font-family: 'Nokora', 'Noto Sans Khmer', 'Khmer OS', 'Khmer', sans-serif;
+  }
+
+  /* Nokora font for Admin pages */
+  .admin-font {
+    font-family: 'Nokora', 'Noto Sans Khmer', 'Khmer OS', 'Khmer', sans-serif;
+  }
+
+  /* English-only font for invoice (no Khmer translation) */
+  .invoice-english {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+  }
+
+  /* English-only font for table headers (no Khmer translation) */
+  .table-header-english thead,
+  .table-header-english thead th {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif !important;
+  }
+
+  /* AKbalthom KhmerGothic font for logo */
+  .akbalthom-khmer {
+    font-family: 'AKbalthom KhmerGothic', 'Khmer', sans-serif;
+  }
+
+  /* Chinese character display - All Chinese text uses FZKai-Z03 */
+  .chinese-char {
+    @apply font-chinese text-2xl md:text-3xl leading-tight;
+  }
+
+  .chinese-char-large {
+    @apply font-chinese text-5xl md:text-7xl leading-tight text-center;
+  }
+
+  /* Ensure all Chinese characters use FZKai-Z03 font */
+  [lang="zh"],
+  [lang="zh-CN"],
+  [lang="zh-TW"],
+  .chinese-text,
+  .hanzi-text {
+    font-family: 'FZKai-Z03', sans-serif;
+  }
+}
+
+/* Custom Scrollbar Styles with Dark Mode Support */
+@layer utilities {
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800;
+    border-radius: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    @apply bg-slate-500 dark:bg-slate-400;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) rgb(241 245 249);
+  }
+
+  .dark * {
+    scrollbar-color: rgb(71 85 105) rgb(30 41 59);
+  }
+}
+
+/* Success animation keyframes */
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+/* Success fade transition */
+.success-fade-enter-active,
+.success-fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.success-fade-enter-from,
+.success-fade-leave-to {
+  opacity: 0;
+}
+
+/* Allow text selection everywhere - use !important to override any conflicting rules */
+*, *::before, *::after {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure body and html also allow selection */
+html, body {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Prevent drag and drop */
+img, a {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+
+/* Disable image context menu */
+img {
+  pointer-events: none;
+}
+
+/* Mobile App-Like Optimizations */
+@layer utilities {
+  /* Safe area padding for notched devices */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Minimum touch target size (44x44px recommended by Apple/Google) */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Better touch scrolling */
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Prevent text selection on buttons and interactive elements */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Better tap highlight */
+  .tap-highlight {
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.2);
+    tap-highlight-color: rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  /* Larger touch targets on mobile */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better spacing on mobile */
+  .mobile-spacing {
+    padding: 1rem;
+  }
+
+  /* Prevent zoom on input focus (iOS) */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  /* Better table scrolling on mobile */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* Prevent iOS text size adjustment */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Better input handling on iOS */
+  input, textarea, select {
+    font-size: 16px;
+    transform: translateZ(0);
+  }
+}
+
